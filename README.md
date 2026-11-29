@@ -71,4 +71,4 @@ Mã nguồn thực nghiệm sử dụng R. Để tái lập kết quả, cần c
 
 ---
 
-Đồ án môn học IS403.R11 · Nhóm 8 · UIT · Ngày báo cáo: 01/12/2026
+Đồ án môn học IS403.R11 · Nhóm 8 · UIT 
