@@ -1,0 +1,2 @@
+ALL_SIX
+Conditional positional alignment: TRUE

@@ -141,11 +141,9 @@ gp_model$set_prediction_data(
   num_neighbors_pred = 20L
 )
 
-if (val_year == 2007) {
-  gp_model$set_optim_params(list(trace = TRUE, init_cov_pars = c(0.8, 2, 9), seed_rand_vec_trace = 1))
-} else {
-  gp_model$set_optim_params(list(trace = TRUE, seed_rand_vec_trace = 1))
-}
+gp_model$set_optim_params(
+  list(trace = TRUE, seed_rand_vec_trace = 1)
+)
 
 parameters$time_training[1] <- system.time(
   gpboost_model <- gpb.train(

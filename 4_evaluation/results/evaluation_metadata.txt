@@ -1,0 +1,8 @@
+Reference: https://github.com/pkuendig/SpaceTimeML/blob/main/4_evaluation/eval_predictions.R
+Scope: ALL_SIX
+Complete models: Logistic_regression, GPBoost_spatial, GPBoost_spatio_temporal, LightGBM, SVC, Random_Forest
+Conditional positional alignment: TRUE
+Aggregation: unweighted annual mean; pooled metrics reported separately.
+ECE: shared pooled quantile bins; 20 effective bins.
+PR-AUC: ROCR aucpr.
+Portfolio loss: not evaluated.

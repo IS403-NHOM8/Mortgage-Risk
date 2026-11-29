@@ -1,0 +1,4 @@
+"model","test_period","auc","h_measure","binary_logloss","brier_score","exp_calib_err","source"
+"Logistic_regression","2008-2022",0.7676,0.2024,0.07926,0.01663,0.01128,"Kundig and Sigrist (2026), Table 2, p.1027"
+"GPBoost_spatial","2008-2022",0.7716,0.2065,0.07816,0.01633,0.008993,"Kundig and Sigrist (2026), Table 2, p.1027"
+"GPBoost_spatio_temporal","2008-2022",0.7772,0.2149,0.07944,0.01658,0.01066,"Kundig and Sigrist (2026), Table 2, p.1027"

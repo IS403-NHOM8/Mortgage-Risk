@@ -22,3 +22,6 @@ Thumbs.db
 2_hyperparameter_tuning/*/old data/
 2_hyperparameter_tuning/*/baseline_v3/
 3_training_and_prediction/*/baseline_v3/
+.RData
+/1_data_set/data/raw/freddie_mac/sample_*.zip
+/1_data_set/data/processed/freddie_mac/loan_year_master.csv

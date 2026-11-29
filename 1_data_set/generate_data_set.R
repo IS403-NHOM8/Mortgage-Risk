@@ -5,11 +5,11 @@ OUT <- file.path(ROOT, 'data', 'processed', 'freddie_mac')
 dir.create(OUT, recursive=TRUE, showWarnings=FALSE)
 VINTAGES <- 2010:2022
 SNAPSHOTS <- 2011:2022
-CHUNK_SIZE <- 25000L      
+CHUNK_SIZE <- 25000L
 PERF_CUTOFF <- 202301L
-WRITE_MASTER <- TRUE      
-CENSORING_POLICY <- 'exclude' 
-DATA_MODE <- 'PAPER_REPLICATION' 
+WRITE_MASTER <- TRUE
+CENSORING_POLICY <- 'exclude'
+DATA_MODE <- 'PAPER_REPLICATION'
 if(DATA_MODE != 'PAPER_REPLICATION') stop('Only PAPER_REPLICATION is implemented')
 
 O_NAMES <- c('credit_score','date_first_payment','first_time_homebuyer',
@@ -119,7 +119,7 @@ for(v in VINTAGES) {
   if(!file.exists(zp)) fail('Missing ZIP ',zp)
   orig_member <- zip_member(zp,'orig',v)
   perf_member <- zip_member(zp,'perf',v)
-  if(v==2022L) { 
+  if(v==2022L) {
     message('  vintage 2022: verified members; no loans eligible for Jan 2022')
     next
   }
