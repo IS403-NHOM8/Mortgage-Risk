@@ -1,0 +1,2 @@
+combination_id,validation_year,pass,learning_rate,min_data_in_leaf,max_depth,lambda_l2,num_leaves,best_iter,best_score,nrounds,source_file
+43,2017,initial_500,10,1000,2,1,1024,279,0.781222943674612,500,combination_043.rds

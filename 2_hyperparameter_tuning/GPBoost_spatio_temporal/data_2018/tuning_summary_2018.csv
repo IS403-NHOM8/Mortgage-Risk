@@ -1,0 +1,2 @@
+combination_id,validation_year,pass,learning_rate,min_data_in_leaf,max_depth,lambda_l2,num_leaves,best_iter,best_score,nrounds,source_file
+42,2018,paper_format,10,1000,2,1,1024,390,0.795981027963192,1000,param_comb_42.rds
