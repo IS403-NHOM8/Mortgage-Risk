@@ -2,7 +2,6 @@
 
 **IS403.R11 – Phân tích dữ liệu kinh doanh | Nhóm 8**  
 Trường Đại học Công nghệ Thông tin – ĐHQG-HCM · Khoa Hệ thống Thông tin  
-Học kỳ 1, năm học 2026–2027
 
 ## 1. Giới thiệu
 
