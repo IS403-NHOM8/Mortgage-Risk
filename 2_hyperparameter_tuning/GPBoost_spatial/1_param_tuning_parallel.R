@@ -2,8 +2,52 @@ library(lubridate)
 library(gpboost)
 library(stringr)
 
-source("R/functions_data.R")
-source("2_hyperparameter_tuning/gpb.cv.R")
+get_mode <- function(x) {
+  x_clean <- x[!is.na(x)]
+  if (length(x_clean) == 0) return(NA)
+  ux <- unique(x_clean)
+  ux[which.max(tabulate(match(x_clean, ux)))]
+}
+
+impute_missing_leakage_safe <- function(X, train_mask, test_mask = NULL) {
+  if (is.null(test_mask)) test_mask <- !train_mask
+  na_cols <- names(X)[colSums(is.na(X)) > 0]
+  impute_stats <- list()
+
+  for (col in na_cols) {
+    train_vals <- X[[col]][train_mask]
+    impute_stats[[col]] <- if (is.numeric(train_vals)) median(train_vals, na.rm = TRUE) else get_mode(train_vals)
+  }
+
+  X_imputed <- X
+  for (col in na_cols) {
+    fill_val <- impute_stats[[col]]
+    if (is.na(fill_val)) next
+    train_na <- train_mask & is.na(X_imputed[[col]])
+    if (any(train_na)) X_imputed[[col]][train_na] <- fill_val
+    test_na <- test_mask & is.na(X_imputed[[col]])
+    if (any(test_na)) X_imputed[[col]][test_na] <- fill_val
+  }
+
+  list(data = X_imputed, stats = impute_stats, imputed_cols = na_cols)
+}
+
+get.grid.size <- function(param_grid) {
+  grid_size <- 1
+  for (param in param_grid) grid_size <- grid_size * length(param)
+  grid_size
+}
+
+get.param.combination <- function(param_comb_number, param_grid) {
+  param_comb <- list()
+  nk <- param_comb_number
+  for (param_name in names(param_grid)) {
+    ind_p <- nk %% length(param_grid[[param_name]])
+    param_comb[[param_name]] <- param_grid[[param_name]][ind_p + 1]
+    nk <- (nk - ind_p) / length(param_grid[[param_name]])
+  }
+  param_comb
+}
 
 set.seed(1)
 
@@ -64,13 +108,18 @@ for (val_year in val_years) {
       gp_approx = "vecchia",
       vecchia_ordering = "random",
       num_neighbors = 20L,
-      matrix_inversion_method = "cholesky"
+      matrix_inversion_method = "iterative"
     )
 
     gp_model$set_prediction_data(
       vecchia_pred_type = "latent_order_obs_first_cond_obs_only",
       num_neighbors_pred = 20L
     )
+
+    gp_model$set_optim_params(list(
+      trace = FALSE,
+      seed_rand_vec_trace = 1
+    ))
 
     time_comb_start <- Sys.time()
     tune_res <- tryCatch({
