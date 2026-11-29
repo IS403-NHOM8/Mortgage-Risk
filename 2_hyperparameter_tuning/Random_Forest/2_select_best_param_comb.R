@@ -104,6 +104,7 @@ rownames(all_results) <- NULL
 rownames(best_all) <- NULL
 write.csv(all_results, file.path(root, "tuning_summary_all_years.csv"), row.names = FALSE)
 write.csv(best_all, file.path(root, "best_params_all_years.csv"), row.names = FALSE)
+saveRDS(best_all, file.path(root, "best_params_all_years.rds"))
 print(best_all, row.names = FALSE)
 cat(sprintf("Done: %d combinations checked; %d annual best configurations saved (%s).\n",
             nrow(all_results), nrow(best_all), scope))
