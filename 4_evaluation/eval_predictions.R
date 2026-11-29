@@ -23,6 +23,7 @@ INSPECT <- '--inspect' %in% args
 OUT <- file.path(ROOT, '4_evaluation', 'results')
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 stopifnot(dir.exists(OUT))
+if (file.exists(file.path(OUT,'RUN_COMPLETE.txt'))) unlink(file.path(OUT,'RUN_COMPLETE.txt'))
 cat('Evaluation output: ', OUT, '\n', sep = '')
 writeLines(capture.output(sessionInfo()), file.path(OUT, 'sessionInfo.txt'))
 write_csv <- function(x, name) utils::write.csv(x, file.path(OUT, name), row.names = FALSE, na = '')
@@ -498,11 +499,23 @@ cost_one <- function(m,yr){
     if(!is.null(a)&&isTRUE(scalar_num(field(a,'prediction_year'))==yr)&&!isTRUE(field(a,'diagnostic_only'))){
       rec$train_seconds <- scalar_num(field(a,'time_training'));rec$n_train_observed <- scalar_num(field(a,'n_train'));rec$time_definition <- 'Forest fit time; not total pipeline elapsed_sec'
     }
+  } else if(m=='LightGBM'){
+    path <- file.path(dir,'computational_cost.csv')
+    check(file.exists(path), 'Missing LightGBM cost CSV: ', path)
+    a_all <- utils::read.csv(path, stringsAsFactors=FALSE)
+    check(all(c('model','pred_year','train_seconds','predict_seconds','n_train_observed','n_features','hardware','ram_gb','time_definition') %in% names(a_all)), 'Invalid LightGBM cost CSV schema')
+    check(nrow(a_all)==length(YEARS) && all(a_all$model=='LightGBM') && !anyDuplicated(a_all$pred_year) && setequal(a_all$pred_year,YEARS), 'LightGBM cost CSV must contain exactly six distinct test years')
+    a <- param_row(a_all,'pred_year',yr)
+    for(k in c('train_seconds','predict_seconds','n_train_observed','n_features','ram_gb')) rec[[k]] <- scalar_num(field(a,k))
+    check(all(is.finite(c(rec$train_seconds,rec$predict_seconds,rec$n_train_observed,rec$n_features,rec$ram_gb))), 'Invalid LightGBM cost fields for ',yr)
+    check(rec$n_train_observed==rec$n_train_reference, 'LightGBM cost train count mismatch for ',yr)
+    rec$hardware <- as.character(a$hardware)
+    rec$time_definition <- as.character(a$time_definition)
   } else if(m=='Logistic_regression'){
     
     a <- param_row(x,'pred_year',yr); if(is.null(a)) a <- param_row(x,'test_year',yr)
     if(!is.null(a)){
-      rec$train_seconds <- scalar_num(field(a,c('time_training_secs','time_training_seconds','train_seconds','time_training_sec')))
+      rec$train_seconds <- scalar_num(field(a,c('time_training','time_training_secs','time_training_seconds','train_seconds','time_training_sec')))
       if(is.na(rec$train_seconds)) rec$train_seconds <- 60*scalar_num(field(a,'time_training_mins'))
       rec$n_train_observed <- scalar_num(field(a,'n_train'))
       if(!is.na(rec$train_seconds)) rec$time_definition <- 'Explicit training-time field in Logistic parameters; verify timing scope'
@@ -520,6 +533,8 @@ if(file.exists(manual_path)){
   idx <- match(paste(cost$model,cost$pred_year),mk)
   for(k in intersect(c('n_train_observed','n_features','train_seconds','predict_seconds','tuning_seconds','tuning_budget','hardware','ram_gb','time_definition','source'),names(manual))){
     v <- manual[[k]][idx]; use <- !is.na(v)&nzchar(as.character(v))
+    if(k %in% c('n_train_observed','n_features','train_seconds','predict_seconds','hardware','ram_gb','time_definition','source'))
+      use <- use & cost$model!='LightGBM' # prefer the newly measured LightGBM CSV
     if(is.numeric(cost[[k]])){
       v <- suppressWarnings(as.numeric(v)); check(all(is.finite(v[use])&v[use]>=0),'Invalid manual cost field: ',k)
     } else v <- as.character(v)

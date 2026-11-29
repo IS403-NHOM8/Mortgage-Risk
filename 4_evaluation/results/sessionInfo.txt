@@ -19,4 +19,4 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 loaded via a namespace (and not attached):
-[1] compiler_4.5.2 parallel_4.5.2 tools_4.5.2    hmeasure_1.0-2 ROCR_1.0-12   
+[1] compiler_4.5.2 hmeasure_1.0-2 ROCR_1.0-12   

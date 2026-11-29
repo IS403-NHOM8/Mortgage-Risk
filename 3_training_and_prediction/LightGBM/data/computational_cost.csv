@@ -1,0 +1,7 @@
+model,pred_year,train_seconds,predict_seconds,n_train,n_train_observed,n_features,n_test,hardware,ram_gb,threads,time_definition,source
+LightGBM,2017,2.16,0.14,348692,348692,26,102388,Intel Core i5-13420H,16,8,elapsed lgb.train including lazy dataset construction,revised final training
+LightGBM,2018,3,0.17,451080,451080,26,115269,Intel Core i5-13420H,16,8,elapsed lgb.train including lazy dataset construction,revised final training
+LightGBM,2019,9.33,1.13,566349,566349,26,130286,Intel Core i5-13420H,16,8,elapsed lgb.train including lazy dataset construction,revised final training
+LightGBM,2020,29.48,3.42999999999999,696635,696635,26,136744,Intel Core i5-13420H,16,8,elapsed lgb.train including lazy dataset construction,revised final training
+LightGBM,2021,1.8,0.0300000000000011,833379,833379,26,111591,Intel Core i5-13420H,16,8,elapsed lgb.train including lazy dataset construction,revised final training
+LightGBM,2022,10.27,0.430000000000007,944970,944970,26,100156,Intel Core i5-13420H,16,8,elapsed lgb.train including lazy dataset construction,revised final training
